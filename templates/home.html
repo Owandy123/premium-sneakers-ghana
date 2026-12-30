@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">FRESH STYLES • AFFORDABLE PRICES</p><h1>Trendy Sneakers<br><em>for Ashanti Boys</em></h1><p>Find your everyday look. Choose your style, size and quantity.</p>
+{% if not session.get('user_id') %}<a class="btn yellow" href="{{ url_for('register') }}">Create an Account to Shop</a>{% else %}<a class="btn yellow" href="#collection">Shop the Collection</a>{% endif %}</div><div class="hero-art">👟<span>SHOP SMART.<br>SHOP PREMIUM.</span></div></section>
+<section class="intro" id="collection"><h2>Our Sneaker Collection</h2><p>20 styles selected for casual wear, streetwear, sports and more.</p></section>
+{% if not session.get('user_id') %}<div class="gate"><b>Create an account or log in to view product details and shop.</b> <a href="{{ url_for('register') }}">Create account</a> · <a href="{{ url_for('login') }}">Log in</a></div>{% endif %}
+<div class="grid">{% for p in products %}<article class="card"><a href="{{ url_for('product_detail',product_id=p.id) }}" class="photo"><img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"></a><div class="card-body"><span class="category">{{ p.category }}</span><h3>{{ p.name }}</h3><strong class="price">GH₵{{ p.price }}</strong><a class="btn blue full" href="{{ url_for('product_detail',product_id=p.id) }}">{{ 'View Details' if session.get('user_id') else 'Sign in to view' }}</a></div></article>{% endfor %}</div>
+{% endblock %}

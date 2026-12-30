@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ 'Create Account' if mode=='register' else 'Login' }} | Premium Sneakers Ghana{% endblock %}{% block content %}
+<div class="auth-wrap"><section class="auth-promo"><span class="big-shoe">👟</span><h1>{{ 'Join Our Sneaker Family!' if mode=='register' else 'Welcome Back!' }}</h1><p>Shop smarter, manage your cart and contact us about your order.</p><ul><li>Easy shopping</li><li>Choose your shoe size</li><li>Discuss orders on WhatsApp</li></ul></section>
+<section class="auth-card"><h2>{{ 'Create Account' if mode=='register' else 'Customer Login' }}</h2><p>{{ 'Fill in your details to register.' if mode=='register' else 'Enter your email and password.' }}</p>
+<form method="post">
+{% if mode=='register' %}<label>Full Name<input name="full_name" required autocomplete="name" placeholder="Your full name"></label>{% endif %}
+<label>Gmail / Email Address<input type="email" name="email" required autocomplete="email" placeholder="you@gmail.com"></label>
+{% if mode=='register' %}<label>Phone Number<input name="phone" required autocomplete="tel" placeholder="e.g. 0591 550 396"></label>{% endif %}
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}" placeholder="At least 8 characters"></label>
+{% if mode=='register' %}<label>Delivery Address<input name="address" required autocomplete="street-address" placeholder="House number, area, town, region"></label><p class="hint">No OTP verification. Your password is stored as a secure hash.</p>{% endif %}
+<button class="btn green full" type="submit">{{ 'Create Account' if mode=='register' else 'Log In' }}</button></form>
+<p class="switch">{{ 'Already have an account?' if mode=='register' else "Don't have an account?" }} <a href="{{ url_for('login' if mode=='register' else 'register') }}">{{ 'Log in' if mode=='register' else 'Create account' }}</a></p></section></div>
+{% endblock %}

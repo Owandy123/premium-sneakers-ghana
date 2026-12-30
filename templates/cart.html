@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Your Cart | Premium Sneakers Ghana{% endblock %}{% block content %}
+<section class="intro"><h1>Your Shopping Cart</h1><p>Adjust quantities using + and −. Each size is listed separately.</p></section>
+{% if items %}<div class="cart-list">{% for item in items %}<div class="cart-row"><img src="{{ item.image }}" alt=""><div class="cart-desc"><b>{{ item.name }}</b><span>EU {{ item.size }} · GH₵{{ item.price }} each</span></div>
+<form method="post" action="{{ url_for('update_cart') }}" class="qty-form"><input type="hidden" name="index" value="{{ loop.index0 }}"><button name="action" value="minus">−</button><b>{{ item.quantity }}</b><button name="action" value="plus">+</button><button class="remove" name="action" value="remove">Remove</button></form><strong>GH₵{{ item.price * item.quantity }}</strong></div>{% endfor %}
+<div class="cart-total"><span>Subtotal</span><strong>GH₵{{ total }}</strong></div><p class="hint">Delivery is not included. WhatsApp us to confirm delivery charges and stock.</p><a class="btn whatsapp full" href="{{ url_for('whatsapp_order') }}">Add to Chat on WhatsApp</a><a class="continue" href="{{ url_for('home') }}">Continue shopping</a></div>
+{% else %}<div class="gate">Your cart is empty. <a href="{{ url_for('home') }}">Browse sneakers</a>.</div>{% endif %}
+{% endblock %}
